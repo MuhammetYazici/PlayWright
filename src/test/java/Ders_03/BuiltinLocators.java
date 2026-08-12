@@ -19,11 +19,11 @@ public class BuiltinLocators {
         Page page = browser.newPage();
         page.setViewportSize(width,height);
         page.navigate("https://getir.com/");
-        System.out.println("title : "+page.title());
+        System.out.println("title : " + page.title());
 
         // getByText : sayfadaki metinden locator alınıyor xpath deki text gibi
         Locator loginText = page.getByText("Giriş yap veya kayıt ol");
-        System.out.println("getByText : "+loginText.innerText()); // innerText sayfadaki yazımı alıyor
+        System.out.println("getByText : " + loginText.innerText()); // innerText sayfadaki yazımı alıyor
 
         // Locate in shadow DOM : text ile locator almanın başka bir yoludur textin bulunduğu tag den yola çıkılır tagdan aşağıya doğru hareket edilebilir
         Locator shadowText = page.locator("div",new Page.LocatorOptions().setHasText("Giriş yap veya kayıt ol")).last();
@@ -59,12 +59,18 @@ public class BuiltinLocators {
         Locator closeButton = page.getByTestId("modal").getByTestId("button").first();
         closeButton.click();
 
-        //getByAltText : bir fotonun alt tag inin value si
+        // getByAltText : bir fotonun alt tag inin value si
         Locator beverage = page.getByAltText("Su & İçecek");
 
-        // getByTest and filter options
+        // getByTestid and filter options
         Locator beverage1 = page.getByTestId("text").filter(new Locator.FilterOptions().setHasText("Su & İçecek"));
         System.out.println("beverage1 : "+ beverage1.innerText());
+
+        // css and filter options
+        Locator beverage2 = page.locator("div").filter(new Locator.FilterOptions().setHasText("Su & İçecek"));
+        Locator beverage3 = page.locator(".sc-b6b4847f-7>.sc-6df7862-1").filter(new Locator.FilterOptions().setHasText("Su & İçecek"));
+
+        beverage3.click();
 
         page.close();
         browser.close();
